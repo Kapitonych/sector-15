@@ -6,6 +6,25 @@
 <meta name="theme-color" content="#05060f">
 <title>Сектор 15</title>
 <script src="telegram-web-app.js"></script>
+<script>
+/* Привязка к домену: копия, выложенная на чужом адресе, не запускается. */
+(function () {
+  var h = location.hostname;
+  var ok = h === '' || h === 'localhost' || h === '127.0.0.1' ||
+           h === 'kapitonych.github.io' || /\.srv\.us$/i.test(h);
+  if (ok) return;
+  document.documentElement.innerHTML =
+    '<body style="margin:0;background:#05080e;color:#9fe8ff;font-family:system-ui,sans-serif;' +
+    'display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:24px">' +
+    '<div><h2 style="margin:0 0 10px">Сектор 15</h2>' +
+    '<p style="margin:0;color:#7fa3bb;line-height:1.5">Эта копия игры не лицензирована.<br>' +
+    'Оригинал: kapitonych.github.io/sector-15</p></div></body>';
+  window.__blocked = true;
+  throw new Error('unlicensed copy');
+})();
+/* Метка сборки под конкретного заказчика: подставляется при выдаче заказа. */
+window.__BUYER = '';
+</script>
 <style>
 :root{--cyan:#4ff0ff;--mag:#ff4fd8;--vio:#8b5cff;--gold:#ffcf4f;--ink:#dfe9ff;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -100,6 +119,7 @@ body.lowq .scanlines{display:none;}
 .mtool .ti{font-size:16px;color:#9fe4ff;}
 .mtool .tl{font-size:9px;letter-spacing:.12em;color:#cfe0ff;font-weight:700;}
 .mtool .th{font-size:9px;color:#7f8db3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.menu-buyer{position:relative;font-size:9px;letter-spacing:.1em;color:#4c5776;margin-top:2px;}
 .menu-copy{position:relative;font-size:9px;letter-spacing:.14em;color:#3c4a5e;margin-top:2px;}
 .menu-foot{position:relative;font-size:9px;letter-spacing:.22em;color:#4c5776;text-transform:uppercase;text-align:center;padding:0 12px;}
 
@@ -233,6 +253,7 @@ body.lowq .scanlines{display:none;}
 
   <div class="menu-foot" id="footStats">стик · автострельба · патроны в ящиках</div>
   <div class="menu-copy">© 2026 СЕКТОР 15 · все права защищены</div>
+  <div class="menu-buyer" id="buyerMark"></div>
 </div>
 
 <div class="screen" id="screen-classes">
@@ -327,6 +348,13 @@ body.lowq .scanlines{display:none;}
   <iframe id="boss3dFrame" tabindex="-1" allow="autoplay; fullscreen"></iframe>
   <button id="boss3dExit">ВЫЙТИ</button>
 </div>
+<script>
+(function () {
+  if (!window.__BUYER) return;
+  var el = document.getElementById('buyerMark');
+  if (el) el.textContent = 'сборка для: ' + window.__BUYER;
+})();
+</script>
 <script src="game.js"></script>
 <script src="sprites.js"></script>
 <script src="view.js"></script>

@@ -41,6 +41,17 @@
 <script src="wolf_weapons.js?v=1"></script>
 </head>
 <body>
+<script>
+/* та же привязка к домену, что и у главной: чужая копия арены не запустится */
+(function () {
+  var h = location.hostname;
+  var ok = h === '' || h === 'localhost' || h === '127.0.0.1' ||
+           h === 'kapitonych.github.io' || /\.srv\.us$/i.test(h);
+  if (ok) return;
+  window.__blocked3d = true;
+  document.body.innerHTML = '<div style="padding:24px;color:#9fe8ff;font-family:system-ui">Эта копия не лицензирована.</div>';
+})();
+</script>
 <div id="errBox" style="display:none;position:fixed;left:8px;right:8px;top:70px;z-index:9999;
   padding:10px 12px;border-radius:10px;background:rgba(60,8,14,.94);border:1px solid #ff5a7a;
   color:#ffd7de;font:12px/1.45 monospace;white-space:pre-wrap"></div>
