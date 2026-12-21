@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <title>Сектор 15</title>
-<script src="telegram-web-app.js"></script>
+<script src="telegram-web-app.js?v=7"></script>
 <script>
 /* Привязка к домену: копия, выложенная на чужом адресе, не запускается. */
 (function () {
@@ -273,7 +273,7 @@ body.lowq .scanlines{display:none;}
 <div class="screen" id="screen-settings">
   <h2 class="title">Настройки</h2>
   <button class="btn ghost toggle" id="tgSound">Звук: ВКЛ</button>
-  <button class="btn ghost toggle" id="tgRun">Стрельба на ходу: ВЫКЛ</button>
+  <button class="btn ghost toggle" id="tgRun" style="display:none">Стрельба на ходу: ВКЛ</button>
   <button class="btn ghost toggle" id="tgShake">Тряска камеры: ВКЛ</button>
   <button class="btn ghost toggle" id="tgVibe">Вибрация: ВКЛ</button>
   <button class="btn ghost toggle" id="tgJoy">Размер стика: СРЕДНИЙ</button>
@@ -355,8 +355,8 @@ body.lowq .scanlines{display:none;}
   if (el) el.textContent = 'сборка для: ' + window.__BUYER;
 })();
 </script>
-<script src="game.js"></script>
-<script src="sprites.js"></script>
-<script src="view.js"></script>
+<script src="game.js?v=7"></script>
+<script src="sprites.js?v=7"></script>
+<script src="view.js?v=7"></script>
 </body>
 </html>
