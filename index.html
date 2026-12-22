@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <title>Сектор 15</title>
-<script src="telegram-web-app.js?v=8"></script>
+<script src="telegram-web-app.js?v=9"></script>
 <script>
 /* Привязка к домену: копия, выложенная на чужом адресе, не запускается. */
 (function () {
@@ -243,6 +243,10 @@ body.lowq .scanlines{display:none;}
       <span class="mi">◈</span>
       <span class="mtxt"><span class="mt">ЗАБЕГ ДНЯ</span><span class="mh" id="dailyHint">сегодня ещё не играл</span></span>
     </button>
+    <button class="mbtn" id="btnSurv">
+      <span class="mi">∞</span>
+      <span class="mtxt"><span class="mt">ВЫЖИВАНИЕ</span><span class="mh" id="survHint">одна арена · 12 минут · волны врагов</span></span>
+    </button>
   </div>
 
   <div class="menu-tools">
@@ -355,8 +359,8 @@ body.lowq .scanlines{display:none;}
   if (el) el.textContent = 'сборка для: ' + window.__BUYER;
 })();
 </script>
-<script src="game.js?v=8"></script>
-<script src="sprites.js?v=8"></script>
-<script src="view.js?v=8"></script>
+<script src="game.js?v=9"></script>
+<script src="sprites.js?v=9"></script>
+<script src="view.js?v=9"></script>
 </body>
 </html>
