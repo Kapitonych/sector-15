@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <title>Сектор 15</title>
-<script src="telegram-web-app.js?v=9"></script>
+<script src="telegram-web-app.js?v=10"></script>
 <script>
 /* Привязка к домену: копия, выложенная на чужом адресе, не запускается. */
 (function () {
@@ -239,10 +239,6 @@ body.lowq .scanlines{display:none;}
       <span class="mi">⟲</span>
       <span class="mtxt"><span class="mt">ПРОДОЛЖИТЬ</span><span class="mh" id="contHint">нет сохранения</span></span>
     </button>
-    <button class="mbtn" id="btnDaily">
-      <span class="mi">◈</span>
-      <span class="mtxt"><span class="mt">ЗАБЕГ ДНЯ</span><span class="mh" id="dailyHint">сегодня ещё не играл</span></span>
-    </button>
     <button class="mbtn" id="btnSurv">
       <span class="mi">∞</span>
       <span class="mtxt"><span class="mt">ВЫЖИВАНИЕ</span><span class="mh" id="survHint">одна арена · 12 минут · волны врагов</span></span>
@@ -303,7 +299,7 @@ body.lowq .scanlines{display:none;}
   <div class="sub">баланс: <span id="shopCoins">0</span> ⛁</div>
   <div class="cards" id="shopCards"></div>
   <button class="btn" id="btnShopClose">Дальше</button>
-  <button class="btn ghost" id="btnShopReroll">Обновить за 25 ⛁</button>
+  <button class="btn ghost" id="btnShopReroll">Обновить за 50 ⛁</button>
 </div>
 
 <div class="screen" id="screen-perk">
@@ -359,8 +355,8 @@ body.lowq .scanlines{display:none;}
   if (el) el.textContent = 'сборка для: ' + window.__BUYER;
 })();
 </script>
-<script src="game.js?v=9"></script>
-<script src="sprites.js?v=9"></script>
-<script src="view.js?v=9"></script>
+<script src="game.js?v=10"></script>
+<script src="sprites.js?v=10"></script>
+<script src="view.js?v=10"></script>
 </body>
 </html>
