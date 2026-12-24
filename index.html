@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <title>Сектор 15</title>
-<script src="telegram-web-app.js?v=10"></script>
+<script src="telegram-web-app.js?v=11"></script>
 <script>
 /* Привязка к домену: копия, выложенная на чужом адресе, не запускается. */
 (function () {
@@ -189,6 +189,33 @@ body.lowq .scanlines{display:none;}
 #boss3dExit{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:10px;
   background:rgba(10,18,26,.85);border:1px solid rgba(110,180,220,.35);color:#9fe8ff;
   font-size:11px;letter-spacing:.12em;font-family:inherit;}
+
+/* ---- меню: карточки режимов ---- */
+.menu-mid{flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:6px 0 4px;overflow-y:auto;}
+.mode-card{position:relative;width:min(420px,92vw);border-radius:18px;padding:12px 14px;background:linear-gradient(180deg,rgba(14,22,36,.84),rgba(8,12,22,.92));
+  border:1px solid rgba(79,240,255,.24);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 30px rgba(79,240,255,.05);overflow:hidden;}
+.mode-card::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(79,240,255,.10),transparent 55%);}
+.mode-card.surv{border-color:rgba(255,110,235,.30);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 30px rgba(255,110,235,.06);}
+.mode-card.surv::after{background:radial-gradient(120% 80% at 100% 0%,rgba(255,110,235,.12),transparent 55%);}
+.mode-top{display:flex;gap:11px;align-items:center;position:relative;z-index:1;}
+.mode-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;font-size:17px;color:#eafcff;
+  background:linear-gradient(180deg,rgba(79,240,255,.36),rgba(139,92,255,.24));border:1px solid rgba(79,240,255,.35);}
+.surv .mode-ic{background:linear-gradient(180deg,rgba(255,110,235,.40),rgba(120,60,255,.28));border-color:rgba(255,110,235,.45);color:#ffe9fb;}
+.mode-t{font-size:15px;font-weight:900;letter-spacing:.16em;color:#eaf6ff;}
+.mode-d{font-size:10px;color:#8fa1c8;margin-top:2px;line-height:1.25;}
+.mode-bar{height:5px;border-radius:4px;background:rgba(120,150,190,.16);margin:10px 0 6px;overflow:hidden;position:relative;z-index:1;}
+.mode-bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#4ff0ff,#8b5cff);transition:width .5s ease;}
+.surv .mode-bar i{background:linear-gradient(90deg,#ff6eeb,#ffcf4f);}
+.mode-meta{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;letter-spacing:.08em;color:#7f8db3;text-transform:uppercase;position:relative;z-index:1;}
+.mode-meta b{color:#cfe6ff;font-weight:800;}
+.mode-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px;position:relative;z-index:1;}
+.menu-cap{font-size:9px;letter-spacing:.34em;color:#5d6c92;text-transform:uppercase;margin-bottom:2px;}
+.mode-btns .mbtn{flex:none;width:100%;min-width:0;padding:9px 11px;gap:10px;}
+.mode-btns .mbtn .mi{width:32px;height:32px;flex:0 0 32px;font-size:14px;border-radius:10px;}
+.mode-btns .mbtn .mt{font-size:13px;letter-spacing:.12em;}
+.mode-btns .mbtn .mh{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.mode-btns .surv-btn{border-color:rgba(255,110,235,.4);background:linear-gradient(180deg,rgba(255,110,235,.14),rgba(120,60,255,.10));}
+.mode-btns .surv-btn .mi{background:linear-gradient(180deg,rgba(255,110,235,.45),rgba(120,60,255,.3));color:#fff0fc;}
 </style>
 </head>
 <body>
@@ -223,26 +250,46 @@ body.lowq .scanlines{display:none;}
   </div>
 
   <div class="menu-mid">
-    <div class="menu-stats">
-      <div class="mstat"><b id="mBest">0</b><span>сектор</span></div>
-      <div class="mstat"><b id="mRuns">0</b><span>забегов</span></div>
-      <div class="mstat"><b id="mWins">0</b><span>побед</span></div>
+    <div class="menu-cap">— выбери режим —</div>
+    <div class="mode-card sect">
+      <div class="mode-top">
+        <div class="mode-ic">▶</div>
+        <div class="mode-tt">
+          <div class="mode-t">СЕКТОРЫ</div>
+          <div class="mode-d">15 секторов · 5 боссов · путь к Матери улья</div>
+        </div>
+      </div>
+      <div class="mode-bar"><i id="sectBar"></i></div>
+      <div class="mode-meta"><span>рекорд: сектор <b id="mBest">0</b> / 15</span><span id="sectRuns">забегов 0</span></div>
+      <div class="mode-btns">
+        <button class="mbtn primary" id="btnNew">
+          <span class="mi">▶</span>
+          <span class="mtxt"><span class="mt">НОВЫЙ ЗАБЕГ</span><span class="mh">выбор десанта</span></span>
+        </button>
+        <button class="mbtn" id="btnContinue">
+          <span class="mi">⟲</span>
+          <span class="mtxt"><span class="mt">ПРОДОЛЖИТЬ</span><span class="mh" id="contHint">нет сохранения</span></span>
+        </button>
+      </div>
     </div>
-  </div>
 
-  <div class="menu-actions">
-    <button class="mbtn primary" id="btnNew">
-      <span class="mi">▶</span>
-      <span class="mtxt"><span class="mt">НОВЫЙ ЗАБЕГ</span><span class="mh">15 секторов · 5 боссов · ~10 минут</span></span>
-    </button>
-    <button class="mbtn" id="btnContinue">
-      <span class="mi">⟲</span>
-      <span class="mtxt"><span class="mt">ПРОДОЛЖИТЬ</span><span class="mh" id="contHint">нет сохранения</span></span>
-    </button>
-    <button class="mbtn" id="btnSurv">
-      <span class="mi">∞</span>
-      <span class="mtxt"><span class="mt">ВЫЖИВАНИЕ</span><span class="mh" id="survHint">одна арена · 12 минут · волны врагов</span></span>
-    </button>
+    <div class="mode-card surv">
+      <div class="mode-top">
+        <div class="mode-ic">∞</div>
+        <div class="mode-tt">
+          <div class="mode-t">ВЫЖИВАНИЕ</div>
+          <div class="mode-d">одна арена · 12 минут · волны врагов · 4 босса</div>
+        </div>
+      </div>
+      <div class="mode-bar"><i id="survBar"></i></div>
+      <div class="mode-meta"><span>рекорд: <b id="mSurvBest">0:00</b> из 12:00</span><span>побед: <b id="mWins">0</b></span></div>
+      <div class="mode-btns">
+        <button class="mbtn surv-btn" id="btnSurv">
+          <span class="mi">∞</span>
+          <span class="mtxt"><span class="mt">НАЧАТЬ ВЫЖИВАНИЕ</span><span class="mh">удержись до Матери улья</span></span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="menu-tools">
@@ -355,8 +402,8 @@ body.lowq .scanlines{display:none;}
   if (el) el.textContent = 'сборка для: ' + window.__BUYER;
 })();
 </script>
-<script src="game.js?v=10"></script>
-<script src="sprites.js?v=10"></script>
-<script src="view.js?v=10"></script>
+<script src="game.js?v=11"></script>
+<script src="sprites.js?v=11"></script>
+<script src="view.js?v=11"></script>
 </body>
 </html>
